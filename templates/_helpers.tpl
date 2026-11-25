@@ -312,6 +312,19 @@ key: {{ .Values.azureDocIntelligenceKeyExistingSecretKey | default "secret" }}
 {{- end }}
 
 {{/*
+A component's SOLAR_ANALYTICS_FLUSH_TIMEOUT_SECONDS as .NET reads it: decimal, 30 when unset.
+Sprig's int would read a leading zero as octal and junk as 0, sizing the grace period for a
+flush other than the one the app runs.
+*/}}
+{{- define "textual.analyticsFlushTimeoutSeconds" -}}
+{{- $raw := get (default dict .) "SOLAR_ANALYTICS_FLUSH_TIMEOUT_SECONDS" | default "30" | toString | trim -}}
+{{- if not (regexMatch "^[0-9]+$" $raw) -}}
+{{- fail (printf "SOLAR_ANALYTICS_FLUSH_TIMEOUT_SECONDS must be a whole number of seconds, got %q" $raw) -}}
+{{- end -}}
+{{- atoi $raw -}}
+{{- end }}
+
+{{/*
 Render application-specific environment values without duplicating variables
 owned by dedicated chart settings.
 */}}

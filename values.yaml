@@ -77,6 +77,11 @@ textual_api_server:
   # supported values are LoadBalancer, ClusterIP and NodePort. LoadBalancer is
   # the default if this isn't provided
   service_type: "LoadBalancer"
+  # How long Kubernetes waits after SIGTERM before SIGKILL. Must leave room for the shutdown
+  # analytics drain (SOLAR_ANALYTICS_FLUSH_TIMEOUT_SECONDS, 30s by default) plus the hosted
+  # services stopping before it; the Kubernetes default of 30s does not. The chart raises it to at
+  # least the SOLAR_ANALYTICS_FLUSH_TIMEOUT_SECONDS set in env + 60, whichever is larger.
+  terminationGracePeriodSeconds: 90
   # volumes:
   # volumeMounts:
   podLabels: {}
@@ -85,6 +90,8 @@ textual_worker:
   # numberOfWorkers will determine how many worker containers are deployed when installing the helm chart.
   numberOfWorkers: 1
   env: {}
+  # See textual_api_server.terminationGracePeriodSeconds.
+  terminationGracePeriodSeconds: 90
   # Used for mounting environment variables from secrets or configmaps
   #  envFrom:
   #    - secretRef:

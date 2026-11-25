@@ -31,6 +31,8 @@ spec:
       annotations:
         {{- include "textual.allAnnotations" (list $) | nindent 8 }}
     spec:
+      {{- $flush := include "textual.analyticsFlushTimeoutSeconds" (.Values.textual_worker).env | atoi }}
+      terminationGracePeriodSeconds: {{ max ((.Values.textual_worker).terminationGracePeriodSeconds | default 90 | int) (add $flush 60) }}
       nodeSelector:
         {{- toYaml $.Values.textual_worker.nodeSelector | nindent 8}}
       tolerations:
