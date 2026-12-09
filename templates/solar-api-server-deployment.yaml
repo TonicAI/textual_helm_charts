@@ -300,9 +300,9 @@ spec:
               path: /health
               port: {{ $httpsPort }}
             initialDelaySeconds: 5
-            periodSeconds: 60
-            timeoutSeconds: 30
-            failureThreshold: 5
+            periodSeconds: 10
+            timeoutSeconds: 10
+            failureThreshold: 30
         {{- if or .Values.enableLogCollection (not (hasKey .Values "enableLogCollection")) }}
         {{- include "textual.loggingSidecar" (list $ "var-logs-public") | nindent 8 }}
         {{- end }}
