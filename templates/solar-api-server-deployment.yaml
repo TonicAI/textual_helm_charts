@@ -39,7 +39,7 @@ spec:
       labels:
         {{- include "textual.allLabels" (list $ $podLabels) | nindent 8 }}
       annotations:
-        {{- include "textual.allAnnotations" (list $) | nindent 8 }}
+        {{- include "textual.allAnnotations" (list $ ($server.podAnnotations | default dict)) | nindent 8 }}
     spec:
       {{- $flush := include "textual.analyticsFlushTimeoutSeconds" (.Values.textual_api_server).env | atoi }}
       terminationGracePeriodSeconds: {{ max ((.Values.textual_api_server).terminationGracePeriodSeconds | default 90 | int) (add $flush 60) }}

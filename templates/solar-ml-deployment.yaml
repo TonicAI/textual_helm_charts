@@ -25,7 +25,7 @@ spec:
       labels:
         {{- include "textual.allLabels" (list $ (dict "app" "textual-ml")) | nindent 8 }}
       annotations:
-        {{- include "textual.allAnnotations" (list $) | nindent 8 }}
+        {{- include "textual.allAnnotations" (list $ ($ml.podAnnotations | default dict)) | nindent 8 }}
     spec:
       affinity:
         podAntiAffinity:

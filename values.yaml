@@ -86,6 +86,12 @@ textual_api_server:
   # volumeMounts:
   podLabels: {}
   deploymentLabels: {}
+  # Annotations for this component's pods only, on top of allAnnotations (and winning over it on a shared key).
+  # Changing one restarts only this component's pods. textual_worker, textual_ml and textual_roberta take it too.
+  # Quote every value: Kubernetes annotations are strings.
+  #   podAnnotations:
+  #     checksum/license: "<sha256 of the license>"
+  podAnnotations: {}
 textual_worker:
   # numberOfWorkers will determine how many worker containers are deployed when installing the helm chart.
   numberOfWorkers: 1
@@ -107,6 +113,8 @@ textual_worker:
     #   effect: "NoSchedule"
   # volumes:
   # volumeMounts:
+  # See textual_api_server.podAnnotations.
+  podAnnotations: {}
 textual_ml:
   # numberOfMlWorkers will determine how many ML containers are deployed when installing the helm chart.
   numberOfMlWorkers: 1
@@ -134,6 +142,8 @@ textual_ml:
     # - key: "foo"
     #   operator: "Exists"
     #   effect: "NoSchedule"
+  # See textual_api_server.podAnnotations.
+  podAnnotations: {}
 textual_roberta:
   # useGPU will determine if the Roberta container will use a GPU or not. If not provided, the default value is false
   useGpu: false
@@ -170,6 +180,8 @@ textual_roberta:
     # - key: "foo"
     #   operator: "Exists"
     #   effect: "NoSchedule"
+  # See textual_api_server.podAnnotations.
+  podAnnotations: {}
 
 ingress:
   enabled: false

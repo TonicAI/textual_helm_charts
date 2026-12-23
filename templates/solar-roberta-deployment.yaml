@@ -16,6 +16,7 @@
 {{- if $annotationScrape.enabled -}}
   {{- $podAnnotations = dict "prometheus.io/path" "/metrics" "prometheus.io/port" "8802" "prometheus.io/scrape" "true" -}}
 {{- end -}}
+{{- $podAnnotations = mergeOverwrite $podAnnotations ($roberta.podAnnotations | default dict) -}}
 apiVersion: apps/v1
 kind: Deployment
 metadata:

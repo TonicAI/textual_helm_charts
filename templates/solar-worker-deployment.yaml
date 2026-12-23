@@ -29,7 +29,7 @@ spec:
       labels:
         {{- include "textual.allLabels" (list $ (dict "app" "textual-worker")) | nindent 8 }}
       annotations:
-        {{- include "textual.allAnnotations" (list $) | nindent 8 }}
+        {{- include "textual.allAnnotations" (list $ ($worker.podAnnotations | default dict)) | nindent 8 }}
     spec:
       {{- $flush := include "textual.analyticsFlushTimeoutSeconds" (.Values.textual_worker).env | atoi }}
       terminationGracePeriodSeconds: {{ max ((.Values.textual_worker).terminationGracePeriodSeconds | default 90 | int) (add $flush 60) }}
@@ -65,10 +65,6 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
           env:
-            - name: SOLAR_LICENSE
-              valueFrom:
-                secretKeyRef:
-                  {{- include "textual.licenseSecretRef" . | nindent 18 }}
             - name: SOLAR_SECRET
               valueFrom:
                 secretKeyRef:
