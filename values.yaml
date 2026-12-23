@@ -236,6 +236,20 @@ solarStatisticsSeed: <any-integer>
 #  bedrock:
 #    region: "us-east-1"
 #    maxTokens: 64000
+#    # Request body shape (Anthropic or OpenAi) when the model name is an application inference
+#    # profile ARN, which does not say which model it routes to. Leave unset to infer it from the model id.
+#    # Applies to every Bedrock feature except chat and the A2A agent, so all the others must use that family.
+#    # modelFamily: Anthropic
+#    # IAM role, usually in another AWS account, that Textual assumes through STS to call Bedrock.
+#    # Leave unset to call Bedrock with Textual's own AWS identity.
+#    # roleArn: "arn:aws:iam::123456789012:role/bedrock-proxy"
+#    # Keep the quotes: Helm rejects an unquoted number here.
+#    # roleExternalId: ""
+#    # roleExternalIdExistingSecret: <secret-name>
+#    # roleExternalIdExistingSecretKey: secret
+#    # roleSessionName: "tonic-textual-bedrock"
+#    # 900 to 43200 seconds. AWS allows at most 3600 when Textual itself runs under a role (instance role or IRSA).
+#    # roleDurationSeconds: 3600
 
 # Default LLM Configuration
 # The LLM configuration to use if one is not specified for a given feature.

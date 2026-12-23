@@ -286,6 +286,11 @@ name: {{ ((.Values.llmProvider).vertexAi).apiKeyExistingSecret | default "llm-pr
 key: {{ ((.Values.llmProvider).vertexAi).apiKeyExistingSecretKey | default "secret" }}
 {{- end }}
 
+{{- define "textual.llmProviderBedrockRoleExternalIdSecretRef" -}}
+name: {{ ((.Values.llmProvider).bedrock).roleExternalIdExistingSecret | default "llm-provider-bedrock-role-external-id" }}
+key: {{ ((.Values.llmProvider).bedrock).roleExternalIdExistingSecretKey | default "secret" }}
+{{- end }}
+
 {{- define "textual.googleClientSecretRef" -}}
 name: {{ .Values.googleClientSecretExistingSecret | default "google-sso-client-secret" }}
 key: {{ .Values.googleClientSecretExistingSecretKey | default "secret" }}
@@ -409,6 +414,28 @@ Usage: {{- include "textual.llmEnv" . | nindent 10 }}
   {{- if .maxTokens }}
 - name: LLM_PROVIDER_AMAZON_BEDROCK_MAX_TOKENS
   value: {{ .maxTokens | quote }}
+  {{- end }}
+  {{- if .modelFamily }}
+- name: LLM_PROVIDER_AMAZON_BEDROCK_MODEL_FAMILY
+  value: {{ .modelFamily | quote }}
+  {{- end }}
+  {{- if .roleArn }}
+- name: LLM_PROVIDER_AMAZON_BEDROCK_ROLE_ARN
+  value: {{ .roleArn | quote }}
+  {{- end }}
+  {{- if or .roleExternalId .roleExternalIdExistingSecret }}
+- name: LLM_PROVIDER_AMAZON_BEDROCK_ROLE_EXTERNAL_ID
+  valueFrom:
+    secretKeyRef:
+      {{- include "textual.llmProviderBedrockRoleExternalIdSecretRef" $ | nindent 6 }}
+  {{- end }}
+  {{- if .roleSessionName }}
+- name: LLM_PROVIDER_AMAZON_BEDROCK_ROLE_SESSION_NAME
+  value: {{ .roleSessionName | quote }}
+  {{- end }}
+  {{- if .roleDurationSeconds }}
+- name: LLM_PROVIDER_AMAZON_BEDROCK_ROLE_DURATION_SECONDS
+  value: {{ .roleDurationSeconds | quote }}
   {{- end }}
 {{- end }}
 
