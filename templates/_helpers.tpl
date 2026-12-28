@@ -437,6 +437,26 @@ Usage: {{- include "textual.llmEnv" . | nindent 10 }}
 - name: LLM_PROVIDER_AMAZON_BEDROCK_ROLE_DURATION_SECONDS
   value: {{ .roleDurationSeconds | quote }}
   {{- end }}
+  {{- if .guardrailId }}
+- name: LLM_PROVIDER_AMAZON_BEDROCK_GUARDRAIL_ID
+  value: {{ .guardrailId | quote }}
+  {{- end }}
+  {{- if .guardrailVersion }}
+- name: LLM_PROVIDER_AMAZON_BEDROCK_GUARDRAIL_VERSION
+  value: {{ .guardrailVersion | quote }}
+  {{- end }}
+  {{- if .requestMetadataAppKey }}
+- name: LLM_PROVIDER_AMAZON_BEDROCK_REQUEST_METADATA_APP_KEY
+  value: {{ .requestMetadataAppKey | quote }}
+  {{- end }}
+  {{- if .requestMetadataAppValue }}
+- name: LLM_PROVIDER_AMAZON_BEDROCK_REQUEST_METADATA_APP_VALUE
+  value: {{ .requestMetadataAppValue | quote }}
+  {{- end }}
+  {{- if .requestMetadataUserKey }}
+- name: LLM_PROVIDER_AMAZON_BEDROCK_REQUEST_METADATA_USER_KEY
+  value: {{ .requestMetadataUserKey | quote }}
+  {{- end }}
 {{- end }}
 
 {{/* Shared defaults — apply to all features unless overridden per-feature */}}

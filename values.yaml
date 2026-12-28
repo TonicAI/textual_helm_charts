@@ -262,6 +262,18 @@ solarStatisticsSeed: <any-integer>
 #    # roleSessionName: "tonic-textual-bedrock"
 #    # 900 to 43200 seconds. AWS allows at most 3600 when Textual itself runs under a role (instance role or IRSA).
 #    # roleDurationSeconds: 3600
+#    # Bedrock guardrail applied to every request: its ID (or its ARN, if it is in another AWS account) and its
+#    # version. Set both or neither; with only one, Textual does not use Bedrock. The guardrail must not block or
+#    # mask personal information, because Textual sends it to the model on purpose.
+#    # guardrailId: "abc123def456"
+#    # guardrailVersion: "1"
+#    # Tags sent with every request, for Bedrock's model invocation logs: one that names this application, and one
+#    # with the email address of the user who started the request. Set the first two together, or none; with only one,
+#    # Textual does not use Bedrock. A request that can't be tagged with a user is not sent.
+#    # Keep the quotes: Helm rewrites a long number without them, such as an application ID.
+#    # requestMetadataAppKey: "AppPrefix"
+#    # requestMetadataAppValue: "textual"
+#    # requestMetadataUserKey: "userId"
 
 # Default LLM Configuration
 # The LLM configuration to use if one is not specified for a given feature.
