@@ -32,7 +32,7 @@ spec:
     matchLabels:
       app: textual-api-server
   strategy:
-    type: {{ .Values.deployStrategy | quote | default "Recreate" }}
+    {{- include "textual.deployStrategy" (list $ .Values.textual_api_server) | nindent 4 }}
   revisionHistoryLimit: 1
   template:
     metadata:
@@ -303,6 +303,10 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 10
             failureThreshold: 30
+          {{- with $server.lifecycle }}
+          lifecycle:
+            {{- toYaml . | nindent 12 }}
+          {{- end }}
         {{- if or .Values.enableLogCollection (not (hasKey .Values "enableLogCollection")) }}
         {{- include "textual.loggingSidecar" (list $ "var-logs-public") | nindent 8 }}
         {{- end }}

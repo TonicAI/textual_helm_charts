@@ -226,6 +226,29 @@ worker or the database they depend on; the default, every key unset, is the full
 {{- if hasKey $config "enabled" -}}{{ $config.enabled }}{{- else -}}true{{- end -}}
 {{- end }}
 
+{{/*
+The update strategy of a component's Deployment: the component's own deployStrategy, else the chart-wide
+deployStrategy, else Recreate. Called as (include "textual.deployStrategy" (list $ .Values.textual_ml)).
+RollingUpdate spells out Kubernetes' own defaults for rollingUpdate (one extra pod at a time when there is one replica,
+none taken away first) so that the release owns the field: with helm's server-side apply, a rollingUpdate that
+Kubernetes filled in would stay when the Deployment goes back to Recreate, and Kubernetes rejects that.
+*/}}
+{{- define "textual.deployStrategy" -}}
+{{- $root := first . -}}
+{{- $component := index . 1 | default dict -}}
+{{- /* join turns an unset value into "", but keeps an invalid false or 0 for the check below to reject. */ -}}
+{{- $type := coalesce (join "" (list $component.deployStrategy)) (join "" (list $root.Values.deployStrategy)) "Recreate" -}}
+{{- if not (has $type (list "Recreate" "RollingUpdate")) -}}
+{{- fail (printf "deployStrategy must be Recreate or RollingUpdate, not %q" $type) -}}
+{{- end -}}
+type: {{ $type | quote }}
+{{- if eq $type "RollingUpdate" }}
+rollingUpdate:
+  maxSurge: 25%
+  maxUnavailable: 25%
+{{- end }}
+{{- end }}
+
 {{/* Whether anything that needs the database, the license and the encryption secret is deployed. */}}
 {{- define "textual.appEnabled" -}}
 {{- if or (eq (include "textual.componentEnabled" (list . "textual_api_server")) "true") (eq (include "textual.componentEnabled" (list . "textual_worker")) "true") -}}true{{- else -}}false{{- end -}}

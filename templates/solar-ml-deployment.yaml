@@ -18,7 +18,7 @@ spec:
     matchLabels:
       app: textual-ml
   strategy:
-    type: {{ .Values.deployStrategy | quote | default "Recreate" }}
+    {{- include "textual.deployStrategy" (list $ .Values.textual_ml) | nindent 4 }}
   revisionHistoryLimit: 1
   template:
     metadata:

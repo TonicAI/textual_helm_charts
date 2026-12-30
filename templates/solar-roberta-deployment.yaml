@@ -32,7 +32,7 @@ spec:
     matchLabels:
       app: textual-roberta
   strategy:
-    type: {{ .Values.deployStrategy | quote | default "Recreate" }}
+    {{- include "textual.deployStrategy" (list $ .Values.textual_roberta) | nindent 4 }}
   revisionHistoryLimit: 1
   template:
     metadata:
