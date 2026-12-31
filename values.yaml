@@ -110,6 +110,12 @@ textual_worker:
   env: {}
   # See textual_api_server.terminationGracePeriodSeconds.
   terminationGracePeriodSeconds: 90
+  # By default the log collector stops as soon as the pod starts terminating, so it doesn't send what the worker logs
+  # from then on. Set this to true to stop it only after the worker has exited, for a worker that takes long to shut
+  # down. Needs Kubernetes 1.29 or later. The worker then doesn't start until the log collector is running, so a
+  # collector whose image can't be pulled, or that crashes at startup, keeps the worker down. Adds about 5 seconds to the
+  # shutdown, or about a minute when the logs can't be delivered, within terminationGracePeriodSeconds.
+  logSidecarOutlivesWorker: false
   # Used for mounting environment variables from secrets or configmaps
   #  envFrom:
   #    - secretRef:
